@@ -100,7 +100,7 @@ const Navbar = () => {
             mr: 4
           }}
         >
-          🪑 Flywood Furniture
+          🪑 Flyingwood Furniture
         </Typography>
 
         {/* Navigation Links */}
@@ -221,30 +221,26 @@ const Navbar = () => {
                 </MenuItem>
 
                 {/* Admin Options */}
-                {user.role === 'admin' && (
-                  <>
-                    <Divider />
-                    <MenuItem onClick={handleAdminClick}>
-                      <Dashboard sx={{ mr: 2, fontSize: 20 }} />
-                      Admin Dashboard
-                    </MenuItem>
-                    <MenuItem onClick={handleVendorClick}>
-                      <Store sx={{ mr: 2, fontSize: 20 }} />
-                      Manage Vendors
-                    </MenuItem>
-                  </>
-                )}
+                {user.role === 'admin' && [
+                  <Divider key="admin-divider" />,
+                  <MenuItem key="admin-dashboard" onClick={handleAdminClick}>
+                    <Dashboard sx={{ mr: 2, fontSize: 20 }} />
+                    Admin Dashboard
+                  </MenuItem>,
+                  <MenuItem key="admin-vendors" onClick={handleVendorClick}>
+                    <Store sx={{ mr: 2, fontSize: 20 }} />
+                    Manage Vendors
+                  </MenuItem>
+                ]}
 
                 {/* Vendor Options */}
-                {user.role === 'vendor' && (
-                  <>
-                    <Divider />
-                    <MenuItem onClick={handleVendorClick}>
-                      <Inventory sx={{ mr: 2, fontSize: 20 }} />
-                      My Products
-                    </MenuItem>
-                  </>
-                )}
+                {user.role === 'vendor' && [
+                  <Divider key="vendor-divider" />,
+                  <MenuItem key="vendor-dashboard" onClick={handleVendorClick}>
+                    <Inventory sx={{ mr: 2, fontSize: 20 }} />
+                    My Products
+                  </MenuItem>
+                ]}
 
                 <Divider />
 

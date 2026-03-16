@@ -17,8 +17,8 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 // MongoDB Connection - Remove deprecated options
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/flywood-furniture');
-    console.log('✅ MongoDB Connected for Flywood Furniture');
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/flyingwood-furniture');
+    console.log('✅ MongoDB Connected for Flyingwood Furniture');
   } catch (error) {
     console.error('❌ Database connection failed:', error.message);
     process.exit(1);
@@ -44,7 +44,7 @@ console.log('✅ Database models loaded: User, Product, Order');
 // 🏠 Home Route
 app.get('/', (req, res) => {
   res.json({ 
-    message: '🪑 Flywood Furniture API is running!',
+    message: '🪑 Flyingwood Furniture API is running!',
     version: '1.0.0',
     timestamp: new Date().toISOString(),
     features: [
@@ -608,6 +608,19 @@ app.get('/api/orders/my-orders', auth, async (req, res) => {
   }
 });
 
+// Get all orders (Admin/Vendor only) - MUST BE ABOVE /api/orders/:id
+app.get('/api/orders/all', auth, authorize('admin', 'vendor'), async (req, res) => {
+  try {
+    const orders = await Order.find()
+      .populate('customer', 'username email')
+      .sort({ createdAt: -1 })
+      .limit(10);
+    res.json(orders);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // Get single order
 app.get('/api/orders/:id', auth, async (req, res) => {
   try {
@@ -675,7 +688,7 @@ app.post('/api/sample/products', auth, authorize('admin'), async (req, res) => {
           certifications: ["FSC"]
         },
         vendor: req.user._id,
-        vendorName: "Flywood Craftsmen"
+        vendorName: "Flyingwood Craftsmen"
       },
       {
         name: "Minimalist Coffee Table",
@@ -743,18 +756,6 @@ app.put('/api/users/:id', auth, authorize('admin'), async (req, res) => {
   }
 });
 
-// Admin routes for orders
-app.get('/api/orders/all', auth, authorize('admin', 'vendor'), async (req, res) => {
-  try {
-    const orders = await Order.find()
-      .populate('customer', 'username email')
-      .sort({ createdAt: -1 })
-      .limit(10);
-    res.json(orders);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
 
 // Admin stats
 app.get('/api/admin/stats', auth, authorize('admin'), async (req, res) => {
@@ -833,10 +834,10 @@ process.on('SIGINT', async () => {
 const PORT = process.env.PORT || 5001;
 app.listen(PORT, () => {
   console.log(`
-🚀 FLYWOOD FURNITURE SERVER STARTED
+🚀 FLYINGWOOD FURNITURE SERVER STARTED
 📍 Port: ${PORT}
 📱 API: http://localhost:${PORT}
-🪑 Project: Flywood Furniture
+🪑 Project: Flyingwood Furniture
 📊 Database: MongoDB Local (Compass @ localhost:27017)
 👤 Models: User, Product, Order
 🛡️ Features: JWT Auth, Shopping Cart, Role-based Access

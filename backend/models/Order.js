@@ -144,7 +144,7 @@ const orderSchema = new mongoose.Schema({
     }
   }],
   
-  // Delivery Information (White Glove Service - Unique to Flywood)
+  // Delivery Information (White Glove Service - Unique to Flyingwood)
   delivery: {
     isWhiteGlove: {
       type: Boolean,

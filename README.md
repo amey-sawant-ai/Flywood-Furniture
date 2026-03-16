@@ -1,5 +1,5 @@
 
-# 🪵 Flywood Furniture Store
+# 🪵 Flyingwood Furniture Store
 
 An AI-powered **Furniture E-commerce Website** built to provide a seamless shopping experience with smart recommendations, real-time data management, and a modern user interface.
 
@@ -33,7 +33,7 @@ An AI-powered **Furniture E-commerce Website** built to provide a seamless shopp
 
 ```
 
-flywood/
+flyingwood/
 ├── src/
 │   ├── components/      # Reusable UI components
 │   ├── pages/           # Main app pages
@@ -91,10 +91,10 @@ export const supabase = createClient(supabaseUrl, supabaseKey);
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/flywood.git
+git clone https://github.com/yourusername/flyingwood.git
 
 # Navigate to folder
-cd flywood
+cd flyingwood
 
 # Install dependencies
 npm install
@@ -155,4 +155,4 @@ This project is licensed under the **MIT License** – feel free to use and modi
 
 **Rohit Vitthal Desai**
 📧 `rdesai1855@gmail.com`
-# Flywood-Furniture
+# Flyingwood-Furniture

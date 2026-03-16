@@ -987,7 +987,7 @@ const createProducts = async (vendors) => {
   // Add SEO data to all products
   products.forEach(product => {
     product.seo = {
-      metaTitle: `${product.name} | Flywood Furniture`,
+      metaTitle: `${product.name} | Flyingwood Furniture`,
       metaDescription: product.shortDescription,
       slug: product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
     };

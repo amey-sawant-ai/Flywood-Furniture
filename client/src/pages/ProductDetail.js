@@ -66,9 +66,7 @@ const ProductDetail = () => {
       setLoading(true);
       setError('');
       // Using direct fetch as fallback
-      const response = await fetch(`http://localhost:5000/api/products/${id}`);
-      if (!response.ok) throw new Error('Product not found');
-      const data = await response.json();
+      const data = await productAPI.getById(id);
       setProduct(data);
     } catch (err) {
       setError('Product not found');
@@ -158,16 +156,9 @@ const ProductDetail = () => {
     try {
       setAddingToCart(true);
       // Using direct API call
-      await fetch('http://localhost:5000/api/cart/add', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
-        body: JSON.stringify({
-          productId: product._id,
-          quantity: 1
-        })
+      await cartAPI.add({
+        productId: product._id,
+        quantity: 1
       });
       
       alert('Product added to cart!');
@@ -265,7 +256,7 @@ const ProductDetail = () => {
 
         <Grid container spacing={6}>
           {/* Product Images */}
-          <Grid item xs={12} lg={6}>
+          <Grid size={{ xs: 12, lg: 6 }}>
             <Card sx={{ 
               position: 'relative', 
               overflow: 'hidden',
@@ -391,7 +382,7 @@ const ProductDetail = () => {
           </Grid>
 
           {/* Product Info */}
-          <Grid item xs={12} lg={6}>
+          <Grid size={{ xs: 12, lg: 6 }}>
             <Box sx={{ position: 'sticky', top: 100 }}>
               <Typography 
                 variant="h2" 

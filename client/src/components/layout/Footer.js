@@ -34,7 +34,7 @@ const Footer = () => {
           {/* Company Info */}
           <Grid item xs={12} md={4}>
             <Typography variant="h5" gutterBottom fontWeight="bold">
-              🪑 Flywood Furniture
+              🪑 Flyingwood Furniture
             </Typography>
             <Typography variant="body2" sx={{ mb: 2, opacity: 0.9 }}>
               Sustainable, beautifully crafted furniture for modern living spaces. 
@@ -131,7 +131,7 @@ const Footer = () => {
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <Email fontSize="small" sx={{ opacity: 0.9 }} />
                 <Typography variant="body2" sx={{ opacity: 0.9 }}>
-                  hello@flywood.com
+                  hello@flyingwood.com
                 </Typography>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
@@ -162,7 +162,7 @@ const Footer = () => {
           gap: 2 
         }}>
           <Typography variant="body2" sx={{ opacity: 0.8 }}>
-            © 2024 Flywood Furniture. All rights reserved.
+            © 2024 Flyingwood Furniture. All rights reserved.
           </Typography>
           <Box sx={{ display: 'flex', gap: 3 }}>
             <Link href="/privacy" color="inherit" sx={{ textDecoration: 'none', opacity: 0.8, fontSize: '0.875rem', '&:hover': { opacity: 1 } }}>

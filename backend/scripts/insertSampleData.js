@@ -33,7 +33,7 @@ const createUsers = async () => {
     {
       name: 'Admin User',
       username: 'adminuser',
-      email: 'admin@flywood.com',
+      email: 'admin@flyingwood.com',
       password: await bcrypt.hash('admin123', 10),
       role: 'admin',
       avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face'
@@ -42,7 +42,7 @@ const createUsers = async () => {
     {
       name: 'Eco Furniture Co.',
       username: 'ecofurniture',
-      email: 'vendor1@flywood.com',
+      email: 'vendor1@flyingwood.com',
       password: await bcrypt.hash('vendor123', 10),
       role: 'vendor',
       avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&h=150&fit=crop&crop=face'
@@ -50,7 +50,7 @@ const createUsers = async () => {
     {
       name: 'Sustainable Living',
       username: 'sustainableliving',
-      email: 'vendor2@flywood.com', 
+      email: 'vendor2@flyingwood.com', 
       password: await bcrypt.hash('vendor123', 10),
       role: 'vendor',
       avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face'
@@ -58,7 +58,7 @@ const createUsers = async () => {
     {
       name: 'Green Wood Crafts',
       username: 'greenwoodcrafts',
-      email: 'vendor3@flywood.com',
+      email: 'vendor3@flyingwood.com',
       password: await bcrypt.hash('vendor123', 10),
       role: 'vendor',
       avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face'
@@ -100,7 +100,7 @@ const createUsers = async () => {
     {
       name: 'Staff Member',
       username: 'staffmember',
-      email: 'staff@flywood.com',
+      email: 'staff@flyingwood.com',
       password: await bcrypt.hash('staff123', 10),
       role: 'staff',
       avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face'
@@ -593,10 +593,10 @@ const main = async () => {
     console.log(`🛋️ Products: ${products.length} across different categories`);
     console.log(`📦 Orders: ${orders.length} with various statuses`);
     console.log('\n🔑 Login Credentials:');
-    console.log('Admin: admin@flywood.com / admin123');
-    console.log('Vendor: vendor1@flywood.com / vendor123'); 
+    console.log('Admin: admin@flyingwood.com / admin123');
+    console.log('Vendor: vendor1@flyingwood.com / vendor123'); 
     console.log('Customer: john@example.com / customer123');
-    console.log('Staff: staff@flywood.com / staff123');
+    console.log('Staff: staff@flyingwood.com / staff123');
     console.log('\n🚀 Your database is now populated with sample data!');
 
   } catch (error) {

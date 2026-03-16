@@ -1,5 +1,8 @@
 import React, { createContext, useState, useContext, useEffect, useCallback } from 'react';
 import axios from 'axios';
+import { authAPI } from '../services/api';
+
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5001';
 
 const AuthContext = createContext();
 
@@ -16,7 +19,7 @@ export const AuthProvider = ({ children }) => {
   // Define fetchUser with useCallback to avoid infinite re-renders
   const fetchUser = useCallback(async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/auth/me');
+      const response = await authAPI.getProfile();
       setUser(response.data.user);
     } catch (error) {
       console.error('Error fetching user:', error);
@@ -28,10 +31,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/login', {
-        email,
-        password
-      });
+      const response = await authAPI.login({ email, password });
       
       const { token, user } = response.data;
       localStorage.setItem('token', token);
@@ -50,7 +50,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (userData) => {
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/register', userData);
+      const response = await authAPI.register(userData);
       
       const { token, user } = response.data;
       localStorage.setItem('token', token);

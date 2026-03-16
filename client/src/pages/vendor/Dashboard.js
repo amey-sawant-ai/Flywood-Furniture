@@ -29,7 +29,7 @@ import {
 } from '@mui/icons-material';
 import { Link } from 'react-router-dom'; // ← ADD THIS IMPORT
 import { useAuth } from '../../context/AuthContext';
-import { productAPI } from '../../services/api';
+import { productAPI, orderAPI } from '../../services/api';
 
 const VendorDashboard = () => {
   const { user } = useAuth();
@@ -40,16 +40,10 @@ const VendorDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Check if user is vendor
-  const isVendor = user && user.role === 'vendor';
+  // Check if user is vendor or admin
+  const isVendor = user && (user.role === 'vendor' || user.role === 'admin');
 
-  // Create a stable orderAPI fallback using useCallback
-  const orderAPI = useCallback({
-    getAll: async () => {
-      console.log('Using fallback orderAPI.getAll - returning empty array');
-      return { data: [] };
-    }
-  }, []);
+
 
   // Wrap fetchVendorData in useCallback to prevent infinite re-renders
   const fetchVendorData = useCallback(async () => {
@@ -63,14 +57,14 @@ const VendorDashboard = () => {
       const productsRes = await productAPI.getAll({ limit: 1000 });
       const allProducts = productsRes.products || productsRes.data?.products || [];
       const vendorProducts = allProducts.filter(
-        product => product.vendor?.toString() === user._id
+        product => product.vendor?.toString() === user._id || user.role === 'admin' // Admins can see all products
       );
 
-      // Try to fetch orders, but handle if API not implemented
+      // Try to fetch orders
       let allOrders = [];
       try {
         const ordersRes = await orderAPI.getAll();
-        allOrders = ordersRes.data || [];
+        allOrders = Array.isArray(ordersRes) ? ordersRes : (ordersRes.data || []);
       } catch (orderError) {
         console.log('Orders API error, using empty orders:', orderError);
         allOrders = [];
@@ -79,14 +73,14 @@ const VendorDashboard = () => {
       // Filter orders for vendor's products
       const ordersWithVendorProducts = allOrders.filter(order =>
         order.items && order.items.some(item =>
-          vendorProducts.some(product => product._id === item.product)
+          vendorProducts.some(product => product._id.toString() === item.product?.toString())
         )
       );
 
       // Calculate vendor stats
       const totalRevenue = ordersWithVendorProducts.reduce((sum, order) => {
         const vendorItems = order.items.filter(item =>
-          vendorProducts.some(product => product._id === item.product)
+          vendorProducts.some(product => product._id.toString() === item.product?.toString())
         );
         return sum + vendorItems.reduce((itemSum, item) => itemSum + (item.subtotal || 0), 0);
       }, 0);
@@ -404,9 +398,14 @@ const VendorDashboard = () => {
                   <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
                     Orders containing your products will appear here.
                   </Typography>
-                  <Alert severity="info" sx={{ maxWidth: 400, mx: 'auto' }}>
-                    Note: Order tracking requires backend API implementation.
-                  </Alert>
+                  <Button 
+                    variant="outlined" 
+                    startIcon={<TrendingUp />}
+                    onClick={fetchVendorData}
+                    sx={{ mt: 2 }}
+                  >
+                    Refresh Orders
+                  </Button>
                 </Box>
               ) : (
                 <TableContainer component={Paper}>
@@ -424,7 +423,7 @@ const VendorDashboard = () => {
                     <TableBody>
                       {vendorOrders.map((order) => {
                         const vendorItems = order.items.filter(item =>
-                          products.some(product => product._id === item.product)
+                          products.some(product => product._id.toString() === item.product?.toString())
                         );
                         const vendorTotal = vendorItems.reduce((sum, item) => sum + (item.subtotal || 0), 0);
 

@@ -13,7 +13,7 @@ class EmailService {
 
   async sendOrderConfirmation(user, order) {
     const mailOptions = {
-      from: 'Flywood Furniture <noreply@flywood.com>',
+      from: 'Flyingwood Furniture <noreply@flyingwood.com>',
       to: user.email,
       subject: `Order Confirmation - #${order._id}`,
       html: this.generateOrderEmail(order, user)
@@ -24,9 +24,9 @@ class EmailService {
 
   async sendWelcomeEmail(user) {
     const mailOptions = {
-      from: 'Flywood Furniture <welcome@flywood.com>',
+      from: 'Flyingwood Furniture <welcome@flyingwood.com>',
       to: user.email,
-      subject: 'Welcome to Flywood Furniture!',
+      subject: 'Welcome to Flyingwood Furniture!',
       html: this.generateWelcomeEmail(user)
     };
 
@@ -47,7 +47,7 @@ class EmailService {
       </head>
       <body>
         <div class="header">
-          <h1>Flywood Furniture</h1>
+          <h1>Flyingwood Furniture</h1>
           <h2>Order Confirmed!</h2>
         </div>
         <div class="content">
@@ -69,7 +69,7 @@ class EmailService {
       <!DOCTYPE html>
       <html>
       <body>
-        <h1>Welcome to Flywood Furniture, ${user.name}!</h1>
+        <h1>Welcome to Flyingwood Furniture, ${user.name}!</h1>
         <p>Thank you for joining our sustainable furniture community.</p>
       </body>
       </html>

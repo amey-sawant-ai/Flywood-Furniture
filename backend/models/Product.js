@@ -88,7 +88,7 @@ const productSchema = new mongoose.Schema({
   colors: [String],
   features: [String],
   
-  // Sustainability Features (Unique to Flywood)
+  // Sustainability Features (Unique to Flyingwood)
   sustainability: {
     ecoScore: {
       type: Number,
@@ -107,7 +107,7 @@ const productSchema = new mongoose.Schema({
     certifications: [String] // ['FSC', 'GREENGUARD', etc.]
   },
   
-  // AR/3D Features (Unique to Flywood)
+  // AR/3D Features (Unique to Flyingwood)
   arData: {
     model3dUrl: String,
     isArEnabled: {

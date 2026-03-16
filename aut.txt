@@ -1,5 +1,5 @@
 Role	Email	Password
-Admin	admin@flywood.com	admin123
-Vendor	vendor1@flywood.com	vendor123
+Admin	admin@flyingwood.com	admin123
+Vendor	vendor1@flyingwood.com	vendor123
 Customer	john@example.com	customer123
-Staff	staff@flywood.com	staff123
+Staff	staff@flyingwood.com	staff123

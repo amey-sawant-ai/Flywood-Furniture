@@ -13,7 +13,8 @@ import {
   Chip,
   Rating
 } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { productAPI } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { LocalShipping, Spa, Nature } from '@mui/icons-material';
 
@@ -106,46 +107,26 @@ const Home = () => {
         setLoading(true);
         setError('');
         
-        console.log('🔄 Fetching featured products...');
-        
-        // Use direct fetch with timeout
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 5000);
-        
-        const response = await fetch('http://localhost:5000/api/products', {
-          signal: controller.signal
-        });
-        
-        clearTimeout(timeoutId);
-        
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        
-        const data = await response.json();
+        const data = await productAPI.getAll();
         console.log('📦 Products data:', data);
         
-        if (data.products && Array.isArray(data.products) && data.products.length > 0) {
-          console.log(`✅ Loaded ${data.products.length} products`);
+        const productsList = data.products || (Array.isArray(data) ? data : []);
+        
+        if (productsList.length > 0) {
+          console.log(`✅ Loaded ${productsList.length} products`);
           // Take first 3 featured products or first 3 products
-          const featured = data.products
+          const featured = productsList
             .filter(p => p.isFeatured)
             .slice(0, 3);
-          setFeaturedProducts(featured.length > 0 ? featured : data.products.slice(0, 3));
-        } else if (Array.isArray(data) && data.length > 0) {
-          console.log(`✅ Loaded ${data.length} products (array format)`);
-          setFeaturedProducts(data.slice(0, 3));
+          setFeaturedProducts(featured.length > 0 ? featured : productsList.slice(0, 3));
         } else {
-          throw new Error('No products available');
+          console.log('⚠️ No products found in database, using fallback products');
+          setFeaturedProducts(getFallbackProducts());
         }
         
       } catch (err) {
         console.error('❌ Failed to load products:', err);
-        if (err.name === 'AbortError') {
-          setError('Connection timeout - Showing demo products');
-        } else {
-          setError('Showing demo products');
-        }
+        setError('Showing demo products');
         setFeaturedProducts(getFallbackProducts());
       } finally {
         setLoading(false);
@@ -184,7 +165,7 @@ const Home = () => {
               mb: 3
             }}
           >
-            Welcome to Flywood Furniture
+            Welcome to Flyingwood Furniture
           </Typography>
           <Typography 
             variant="h5" 
@@ -267,7 +248,7 @@ const Home = () => {
               fontSize: { xs: '2rem', md: '2.5rem' }
             }}
           >
-            Why Choose Flywood?
+            Why Choose Flyingwood?
           </Typography>
           <Typography 
             variant="h6" 
@@ -435,7 +416,7 @@ const Home = () => {
           <>
             <Grid container spacing={4} justifyContent="center">
               {featuredProducts.map((product) => (
-                <Grid item xs={12} sm={6} md={4} lg={4} key={product._id || product.id}>
+                <Grid size={{ xs: 12, sm: 6, md: 4, lg: 4 }} key={product._id || product.id}>
                   <Card sx={{ 
                     height: '100%', 
                     display: 'flex', 

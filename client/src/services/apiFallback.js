@@ -7,7 +7,7 @@ export const userAPI = {
         {
           _id: '1',
           username: 'admin',
-          email: 'admin@flywood.com',
+          email: 'admin@flyingwood.com',
           role: 'admin',
           isActive: true,
           createdAt: new Date(),
@@ -16,7 +16,7 @@ export const userAPI = {
         {
           _id: '2', 
           username: 'vendor1',
-          email: 'vendor@flywood.com',
+          email: 'vendor@flyingwood.com',
           role: 'vendor',
           isActive: true,
           createdAt: new Date(),

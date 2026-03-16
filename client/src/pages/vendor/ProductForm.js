@@ -53,8 +53,8 @@ const ProductForm = () => {
       const response = await productAPI.getById(id);
       const product = response.data;
       
-      // Check if current user owns this product
-      if (product.vendor?.toString() !== user._id) {
+      // Check if current user owns this product (or is an admin)
+      if (product.vendor?.toString() !== user._id && user.role !== 'admin') {
         setError('You do not have permission to edit this product');
         return;
       }

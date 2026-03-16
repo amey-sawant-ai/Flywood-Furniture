@@ -36,6 +36,7 @@ import {
   ViewList
 } from '@mui/icons-material';
 import { Link } from 'react-router-dom';
+import { productAPI } from '../services/api';
 
 const Products = () => {
   const [products, setProducts] = useState([]);
@@ -81,21 +82,20 @@ const Products = () => {
         params.append('page', currentPage);
         params.append('limit', '12');
         
-        const response = await fetch(`http://localhost:5000/api/products?${params}`);
+        const data = await productAPI.getAll({
+          search: searchTerm,
+          category: category && category !== 'All Categories' ? category : undefined,
+          sort: sortBy,
+          page: currentPage,
+          limit: 12
+        });
         
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        
-        const data = await response.json();
         console.log('📦 Products data:', data);
         
         if (data.products && Array.isArray(data.products)) {
-          console.log(`✅ Loaded ${data.products.length} products`);
           setProducts(data.products);
           setTotalPages(data.pagination?.pages || 1);
         } else if (Array.isArray(data)) {
-          console.log(`✅ Loaded ${data.length} products (array format)`);
           setProducts(data);
           setTotalPages(1);
         } else {
@@ -702,7 +702,7 @@ const Products = () => {
             {viewMode === 'grid' ? (
               <Grid container spacing={3}>
                 {products.map((product) => (
-                  <Grid item xs={12} sm={6} md={4} lg={3} key={product._id || product.id}>
+                  <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={product._id || product.id}>
                     <ProductCard product={product} />
                   </Grid>
                 ))}
